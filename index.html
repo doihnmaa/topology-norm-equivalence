@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Еквівалентність норм у ℝ²</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Еквівалентність норм у скінченновимірному просторі ℝ²</h1>
+    </header>
+
+    <main class="workspace">
+      <div class="canvas-wrapper">
+        <canvas id="normCanvas" width="560" height="560"></canvas>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="swatch outer-ball"></span>
+            <span>Зовнішня куля B₂(0, 1/c)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch target-ball"></span>
+            <span>Одинична куля Bₚ(0, 1)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch inner-ball"></span>
+            <span>Внутрішня куля B₂(0, 1/C)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch euclid-sphere"></span>
+            <span>Евклідова сфера S¹ (‖x‖₂ = 1)</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls">
+        <section class="control-group">
+          <div class="slider-header">
+            <label for="pSlider">Параметр норми <strong>p</strong>:</label>
+            <span id="pValue" class="badge">p = 2.0</span>
+          </div>
+          <input type="range" id="pSlider" min="1" max="20" step="0.1" value="2">
+          <div class="presets">
+            <button type="button" data-p="1">‖·‖₁ (Ромб)</button>
+            <button type="button" data-p="2" class="active">‖·‖₂ (Коло)</button>
+            <button type="button" data-p="20">‖·‖∞ (Квадрат)</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggleInclusions" checked>
+            <span>Вкладені кулі</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggleExtrema" checked>
+            <span>Точки min / max на S¹ </span>
+          </label>
+        </section>
+
+        <section class="math-box">
+          <h2>Аналітичні оцінки в ℝ²</h2>
+          <p class="formula">c · ‖x‖₂ ≤ ‖x‖ₚ ≤ C · ‖x‖₂</p>
+          <div class="constants-grid">
+            <div class="const-card">
+              <span class="const-label">Константа c = min<sub>S¹</sub> ‖x‖ₚ</span>
+              <strong id="cVal">1.000</strong>
+            </div>
+            <div class="const-card">
+              <span class="const-label">Константа C = max<sub>S¹</sub> ‖x‖ₚ</span>
+              <strong id="CVal">1.000</strong>
+            </div>
+          </div>
+          <p class="inclusion-formula" id="inclusionText">
+            B₂(0, 1.00) ⊆ Bₚ(0, 1) ⊆ B₂(0, 1.00)
+          </p>
+        </section>
+
+        <section class="theory-note">
+          <h3>Суть доведення</h3>
+          <p>
+            Евклідова одинична сфера <strong>S¹ = {x : ‖x‖₂ = 1}</strong> є компактною множиною в ℝ². 
+            Оскільки функція норми <strong>x ↦ ‖x‖ₚ</strong> неперервна, вона досягає на S¹ свого строго додатного мінімуму <strong>c > 0</strong> 
+            та максимуму <strong>C > 0</strong>. Геометрично це означає, що одинична куля норми ‖·‖ₚ затиснута між двома 
+            масштабованими евклідовими кулями радіусів <strong>1/C</strong> та <strong>1/c</strong>.
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
